@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: jwt       # PostgreSQL username
+      POSTGRES_PASSWORD: jwt  # PostgreSQL password
+      POSTGRES_DB: jwt_security     # Database name to create
+    ports:
+      - "5432:5432"  # Exposing PostgreSQL port
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persistent storage
+
+volumes:
+  postgres_data:
+    driver: local
