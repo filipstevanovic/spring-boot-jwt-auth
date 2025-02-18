@@ -1,4 +1,4 @@
-package com.app.secured.security_demo;
+package com.app.secured;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class SecurityDemoApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(SecurityDemoApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(SecurityDemoApplication.class, args);
+    }
 
 }

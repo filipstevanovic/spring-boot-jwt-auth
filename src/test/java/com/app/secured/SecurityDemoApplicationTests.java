@@ -1,4 +1,4 @@
-package com.app.secured.security_demo;
+package com.app.secured;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
