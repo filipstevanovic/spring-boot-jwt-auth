@@ -1,16 +1,17 @@
+# Local PostgreSQL for running the application. The tests do not need this: they start their own
+# container through Testcontainers. These credentials are for local development only.
 services:
   db:
-    image: postgres:latest
-    container_name: postgres_db
+    image: postgres:17-alpine
+    container_name: jwt_auth_db
     environment:
-      POSTGRES_USER: jwt       # PostgreSQL username
-      POSTGRES_PASSWORD: jwt  # PostgreSQL password
-      POSTGRES_DB: jwt_security     # Database name to create
+      POSTGRES_USER: jwt
+      POSTGRES_PASSWORD: jwt
+      POSTGRES_DB: jwt_security
     ports:
-      - "5432:5432"  # Exposing PostgreSQL port
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data  # Persistent storage
+      - postgres_data:/var/lib/postgresql/data
 
 volumes:
   postgres_data:
-    driver: local

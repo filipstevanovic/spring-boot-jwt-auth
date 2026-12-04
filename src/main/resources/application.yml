@@ -1,15 +1,19 @@
 spring:
+  application:
+    name: spring-boot-jwt-auth
   datasource:
-    url: jdbc:postgresql://localhost:5432/jwt_security
-    username: jwt
-    password: jwt
-    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jwt_security}
+    username: ${DB_USERNAME:jwt}
+    password: ${DB_PASSWORD:jwt}
   jpa:
     hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-    database: postgresql
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
+      # Demo only: the schema is derived from the entities. A real service would use migrations.
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # Base64-encoded HMAC key, at least 32 bytes. No default on purpose: the application refuses to
+    # start without it. Generate one with: openssl rand -base64 32
+    secret: ${JWT_SECRET:}
+    expiration: ${JWT_EXPIRATION:15m}

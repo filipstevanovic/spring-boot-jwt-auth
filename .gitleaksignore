@@ -1,0 +1,3 @@
+# Demo signing key that was hard-coded in an early commit. It protected nothing real and the code no
+# longer contains it; it stays in history, so it is acknowledged here rather than hidden.
+a7f6d2be04267579597984578c4b8a5dcfafb90a:src/main/java/com/app/secured/service/JwtService.java:generic-api-key:20
